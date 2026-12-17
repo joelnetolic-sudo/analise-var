@@ -129,8 +129,26 @@ async function carregarVideos() {
   const anos = [...new Set(dados.map(v => v.d.slice(0, 4)))].sort().reverse();
   $("ano").innerHTML = '<option value="">Todos os anos</option>' + anos.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
   videosCarregados = true;
+  if (!restaurar()) { render(); doHash(); }
+}
+
+/* Ao abrir um lance na mesma aba, guarda onde a pessoa estava para voltar ao mesmo ponto */
+const CHAVE = "var_volta";
+$("lista").addEventListener("click", e => {
+  if (!e.target.closest("a.ver")) return;
+  try { sessionStorage.setItem(CHAVE, JSON.stringify({ atual, busca: $("busca").value, ano: $("ano").value, mostrar, y: scrollY })); } catch (err) {}
+});
+function restaurar() {
+  let s = null;
+  try { s = JSON.parse(sessionStorage.getItem(CHAVE) || "null"); sessionStorage.removeItem(CHAVE); } catch (err) { s = null; }
+  if (!s || !NOMES[s.atual]) return false;
+  $("busca").value = s.busca || "";
+  if ([...$("ano").options].some(o => o.value === s.ano)) $("ano").value = s.ano;
+  atual = s.atual; mostrar = Math.max(PAG, s.mostrar | 0);
+  history.replaceState(null, "", "#" + HASH[atual]);
   render();
-  doHash();
+  requestAnimationFrame(() => scrollTo(0, s.y || 0));
+  return true;
 }
 
 function filtrados() {
@@ -158,7 +176,7 @@ function render() {
    <p class="jogo">${esc(v.j)}</p>
    ${v.f ? `<p class="dec"><strong>Decisão:</strong> ${esc(v.f)}</p>` : ""}
    ${v.a ? `<details><summary>${/^Regra/.test(v.a) ? "Regra citada" : "Avaliação da Comissão"}</summary>${esc(v.a)}</details>` : ""}
-   <a class="btn btn-verde ver" href="https://www.cbf.com.br/a-cbf/noticias/analise-do-var/a/${encodeURIComponent(v.u)}" target="_blank" rel="noopener">${play}Assistir na CBF</a>
+   <a class="btn btn-verde ver" href="https://www.cbf.com.br/a-cbf/noticias/analise-do-var/a/${encodeURIComponent(v.u)}">${play}Assistir</a>
   </li>`).join("");
   $("mais").hidden = r.length <= vis.length;
   $("mais").textContent = "Mostrar mais " + Math.min(PAG, r.length - vis.length);
