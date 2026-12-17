@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" aria-label="Árbitro apitando, logotipo do app Análise do VAR">
+<defs><clipPath id="fundo"><rect width="512" height="512" rx="112"></rect></clipPath></defs>
+<g clip-path="url(#fundo)">
+<rect width="512" height="512" fill="#0d5c36"></rect>
+<rect x="64" width="64" height="512" fill="#0b5130"></rect>
+<rect x="192" width="64" height="512" fill="#0b5130"></rect>
+<rect x="320" width="64" height="512" fill="#0b5130"></rect>
+<rect x="448" width="64" height="512" fill="#0b5130"></rect>
+<rect x="214" y="300" width="72" height="150" fill="#e3a97f"></rect>
+<path d="M60 512 C66 436 128 394 196 384 L250 440 L304 384 C372 394 430 436 440 512 Z" fill="#121614"></path>
+<path d="M196 384 L250 440 L304 384" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linejoin="round"></path>
+<rect x="142" y="414" width="28" height="40" rx="4" fill="#e10600" transform="rotate(-8 156 434)"></rect>
+<rect x="126" y="442" width="60" height="44" rx="8" fill="#232b28"></rect>
+<ellipse cx="236" cy="236" rx="90" ry="100" fill="#f1c39b"></ellipse>
+<path d="M318 206 Q350 238 322 254 Z" fill="#f1c39b"></path>
+<path d="M146 250 C132 170 176 128 236 126 C292 124 330 152 330 196 C316 184 290 176 262 178 C232 180 214 196 206 222 C200 240 196 256 186 266 C168 270 152 264 146 250 Z" fill="#1c1a19"></path>
+<ellipse cx="200" cy="250" rx="16" ry="23" fill="#e3a97f"></ellipse>
+<path d="M276 200 Q296 188 314 198" fill="none" stroke="#1c1a19" stroke-width="8" stroke-linecap="round"></path>
+<circle cx="294" cy="220" r="7.5" fill="#1c1a19"></circle>
+<circle cx="292" cy="270" r="27" fill="#eaae86"></circle>
+<path d="M372 314 C366 352 330 378 300 390" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"></path>
+<rect x="310" y="262" width="38" height="24" rx="5" fill="#121614" stroke="#121614" stroke-width="10"></rect>
+<rect x="342" y="252" width="52" height="34" rx="9" fill="#121614" stroke="#121614" stroke-width="10"></rect>
+<circle cx="372" cy="284" r="29" fill="#121614" stroke="#121614" stroke-width="10"></circle>
+<rect x="310" y="262" width="38" height="24" rx="5" fill="#ffd23f"></rect>
+<rect x="342" y="252" width="52" height="34" rx="9" fill="#ffd23f"></rect>
+<circle cx="372" cy="284" r="29" fill="#ffd23f"></circle>
+<rect x="352" y="259" width="22" height="7" rx="3.5" fill="#121614"></rect>
+<path d="M356 296 Q362 306 374 306" fill="none" stroke="#fff6c9" stroke-width="5" stroke-linecap="round"></path>
+<path d="M412 218 A64 64 0 0 1 436 276" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"></path>
+<path d="M427 190 A96 96 0 0 1 467 279" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"></path>
+</g>
+</svg>

@@ -2,7 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d5c36">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icones/logo.svg">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VAR">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Análise do VAR por situação</title>
 <meta name="description" content="Vídeos de análise do VAR da CBF separados por situação protocolar: gol, pênalti, cartão vermelho e erro de identificação.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,9 +40,9 @@ button{font:inherit}
 
 <!-- Tela de login -->
 <style>
-#tela-login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px max(5vw,16px)}
+#tela-login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(32px,env(safe-area-inset-top)) max(5vw,16px) max(32px,env(safe-area-inset-bottom))}
 .cartao-login{width:100%;max-width:440px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);border-radius:18px;padding:28px 24px;display:grid;gap:18px;text-align:center}
-.cartao-login svg.campo-ico{width:100%;max-width:240px;height:auto;margin:0 auto}
+.logo-login{width:128px;height:128px;margin:0 auto;display:block;border-radius:28px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .cartao-login h1{font-size:clamp(34px,8vw,46px)}
 .cartao-login p{margin:0;color:#d6eadc}
 #entrar{background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:999px;min-height:48px;padding:10px 22px;font:500 16px/1 Roboto,Barlow,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;justify-self:center}
@@ -43,7 +52,7 @@ button{font:inherit}
 </style>
 <section id="tela-login" class="campo" hidden>
  <div class="cartao-login">
-  <svg class="campo-ico" viewBox="0 0 240 110" aria-hidden="true"><rect x="4" y="4" width="232" height="102" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M120 4v102" stroke="#fff" stroke-width="3"/><circle cx="120" cy="55" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M4 28h34v54H4M236 28h-34v54h34" fill="none" stroke="#fff" stroke-width="3"/><circle cx="120" cy="55" r="3" fill="#fff"/><rect x="150" y="18" width="22" height="32" rx="3" fill="#e10600" stroke="#fff" stroke-width="2" transform="rotate(12 161 34)"/></svg>
+  <img class="logo-login" src="icones/logo-256.png" width="128" height="128" alt="Logotipo: árbitro apitando">
   <h1>Análise do VAR por situação</h1>
   <p>Lances revisados pela Comissão de Arbitragem da CBF, separados em gol, pênalti, cartão vermelho e erro de identificação.</p>
   <button id="entrar" type="button">
@@ -57,7 +66,7 @@ button{font:inherit}
 
 <!-- Sem acesso ainda -->
 <style>
-#tela-pedido{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px max(5vw,16px)}
+#tela-pedido{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(32px,env(safe-area-inset-top)) max(5vw,16px) max(32px,env(safe-area-inset-bottom))}
 #tela-pedido .cartao-login{gap:14px}
 #pedido-email{font-weight:600;color:#fff;overflow-wrap:anywhere}
 </style>
@@ -73,7 +82,7 @@ button{font:inherit}
 
 <!-- Aplicativo -->
 <style>
-#app header{padding:16px max(5vw,16px) clamp(24px,4vw,44px)}
+#app header{padding:max(16px,env(safe-area-inset-top)) max(5vw,16px) clamp(24px,4vw,44px)}
 .barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between;margin-bottom:18px}
 .abas{display:flex;gap:6px;flex-wrap:wrap}
 .abas button{all:unset;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:999px;font-weight:600;color:#fff;border:1.5px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;gap:6px}
@@ -134,7 +143,7 @@ button{font:inherit}
 </header>
 
 <style>
-main{padding:24px max(5vw,16px) 56px}
+main{padding:24px max(5vw,16px) max(56px,calc(24px + env(safe-area-inset-bottom)))}
 #topo h2{font-size:clamp(28px,4.5vw,40px)}
 #conta{color:var(--mute);margin:4px 0 0}
 #filtros{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
