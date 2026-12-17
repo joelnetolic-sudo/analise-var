@@ -65,3 +65,9 @@ create policy "var_acesso: admin remove" on public.var_acesso
 revoke all on public.var_videos from anon;
 revoke all on public.var_acesso from anon;
 revoke insert, update, delete on public.var_videos from authenticated;
+
+-- Este projeto não dá acesso automático às tabelas novas: permissões explícitas
+grant select on public.var_videos to authenticated;
+grant select, insert, update, delete on public.var_acesso to authenticated;
+grant execute on function public.var_email(), public.var_is_admin(), public.var_tem_acesso() to authenticated;
+revoke execute on function public.var_tem_acesso() from anon, public;
