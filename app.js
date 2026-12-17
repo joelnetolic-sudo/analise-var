@@ -1,7 +1,7 @@
 {
 const C = window.VAR_CONFIG;
 const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, {
-  auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true }
+  auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
 });
 
 const NOMES = { gol: "Gol / não gol", pen: "Pênalti / não pênalti", ver: "Cartão vermelho", id: "Erro de identificação" };
@@ -73,11 +73,11 @@ function mostrarPedido(status, detalhe) {
   p.hidden = false; p.disabled = false; p.textContent = "Pedir acesso";
   if (status === "pendente") {
     $("pedido-titulo").textContent = "Pedido enviado";
-    $("pedido-texto").textContent = "O administrador já recebeu o seu pedido. Assim que ele liberar, é só abrir a página de novo.";
+    $("pedido-texto").textContent = "O administrador já recebeu o seu pedido. Assim que ele liberar, esta tela abre sozinha, sem precisar entrar de novo.";
     p.hidden = true;
   } else if (status === "bloqueado") {
-    $("pedido-titulo").textContent = "Acesso não liberado";
-    $("pedido-texto").textContent = "O administrador não liberou o acesso para este Gmail.";
+    $("pedido-titulo").textContent = "Acesso bloqueado";
+    $("pedido-texto").textContent = "O administrador bloqueou o acesso deste Gmail.";
     p.hidden = true;
   } else if (status === "erro") {
     $("pedido-titulo").textContent = "Algo deu errado";
@@ -85,7 +85,7 @@ function mostrarPedido(status, detalhe) {
     p.hidden = true;
   } else {
     $("pedido-titulo").textContent = "Acesso ainda não liberado";
-    $("pedido-texto").textContent = "Peça acesso ao administrador. Assim que ele liberar, é só abrir a página de novo.";
+    $("pedido-texto").textContent = "Peça acesso ao administrador. Assim que ele liberar, esta tela abre sozinha, sem precisar entrar de novo.";
   }
   tela("pedido");
 }
@@ -230,7 +230,7 @@ function linha(p, botoes) {
 function desenharAcessos() {
   const grupos = {
     pendente: [["liberar", "Liberar", "btn-verde"], ["recusar", "Recusar", "btn-vermelho"]],
-    liberado: [["remover", "Tirar acesso", "btn-vermelho"]],
+    liberado: [["bloquear", "Bloquear", "btn-vermelho"]],
     bloqueado: [["liberar", "Liberar", "btn-verde"], ["remover", "Apagar", "btn-linha"]]
   };
   const ids = { pendente: "pendentes", liberado: "liberados", bloqueado: "bloqueados" };
@@ -252,7 +252,7 @@ async function mudar(email, acao) {
     r = await sb.from("var_acesso").upsert({ email, status, atualizado_em: new Date().toISOString() }, { onConflict: "email" });
   }
   if (r.error) { $("msg-acesso").textContent = "Não foi possível salvar: " + r.error.message; return false; }
-  $("msg-acesso").textContent = acao === "liberar" ? email + " agora tem acesso." : acao === "recusar" ? "Pedido de " + email + " recusado." : email + " saiu da lista.";
+  $("msg-acesso").textContent = acao === "liberar" ? email + " agora tem acesso." : acao === "recusar" ? "Pedido de " + email + " recusado." : acao === "bloquear" ? email + " foi bloqueado e perde o acesso na hora." : email + " saiu da lista.";
   await carregarAcessos();
   return true;
 }
@@ -266,6 +266,26 @@ $("form-liberar").addEventListener("submit", async e => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("msg-acesso").textContent = "Digite um e-mail válido."; return; }
   if (await mudar(email, "liberar")) $("novo-email").value = "";
 });
+
+/* ---------- Acesso sempre conferido, sem novo login ---------- */
+// Quem está liberado continua entrando direto; se o administrador bloquear, perde o acesso na próxima conferência.
+// Quem está esperando liberação entra sozinho assim que for liberado.
+async function conferirAcesso() {
+  if (souAdmin || document.hidden) return;
+  const emApp = !$("app").hidden, esperando = !$("tela-pedido").hidden && !$("pedir").disabled;
+  if (!emApp && !esperando) return;
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const { data, error } = await sb.from("var_acesso").select("status").eq("email", meuEmail).maybeSingle();
+  if (error) return; // sem internet: não tira ninguém do app
+  const status = data?.status || null;
+  if (emApp && status !== "liberado") { dados = []; videosCarregados = false; atual = null; $("lista").innerHTML = ""; mostrarPedido(status); }
+  else if (!emApp && status === "liberado") iniciar();
+  else if (!emApp && status !== null) mostrarPedido(status);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) conferirAcesso(); });
+addEventListener("pageshow", e => { if (e.persisted) conferirAcesso(); });
+setInterval(conferirAcesso, 60000);
 
 /* ---------- Início ---------- */
 sb.auth.onAuthStateChange((evento) => {
