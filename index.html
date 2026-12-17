@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise do VAR por situação</title>
+<meta name="description" content="Vídeos de análise do VAR da CBF separados por situação protocolar: gol, pênalti, cartão vermelho e erro de identificação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1410);--ink:light-dark(#10201a,#e9f2ec);--mute:light-dark(#4d5e56,#a3b5ab);--line:light-dark(#dfe6e1,#22332a);--card:light-dark(#ffffff,#121f19);--soft:light-dark(#e6f2ea,#173325);--soft-ink:light-dark(#0b5130,#9fe0b8);--pitch:#0d5c36;--pitch2:#0b5130;--red:#c40500;--yel:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button{font:inherit}
+.campo{background:repeating-linear-gradient(90deg,var(--pitch) 0 64px,var(--pitch2) 64px 128px);color:#fff}
+.wrap{max-width:1100px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid transparent;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-verde{background:var(--pitch);color:#fff}.btn-verde:hover{background:var(--pitch2)}
+.btn-linha{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-vermelho{background:transparent;border-color:var(--red);color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Tela de login -->
+<style>
+#tela-login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px max(5vw,16px)}
+.cartao-login{width:100%;max-width:440px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);border-radius:18px;padding:28px 24px;display:grid;gap:18px;text-align:center}
+.cartao-login svg.campo-ico{width:100%;max-width:240px;height:auto;margin:0 auto}
+.cartao-login h1{font-size:clamp(34px,8vw,46px)}
+.cartao-login p{margin:0;color:#d6eadc}
+#entrar{background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:999px;min-height:48px;padding:10px 22px;font:500 16px/1 Roboto,Barlow,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;justify-self:center}
+#entrar:hover{background:#f2f2f2}
+#entrar svg{width:20px;height:20px}
+#msg-login{font-size:14px;color:#ffe9a8;min-height:1em}
+</style>
+<section id="tela-login" class="campo" hidden>
+ <div class="cartao-login">
+  <svg class="campo-ico" viewBox="0 0 240 110" aria-hidden="true"><rect x="4" y="4" width="232" height="102" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M120 4v102" stroke="#fff" stroke-width="3"/><circle cx="120" cy="55" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M4 28h34v54H4M236 28h-34v54h34" fill="none" stroke="#fff" stroke-width="3"/><circle cx="120" cy="55" r="3" fill="#fff"/><rect x="150" y="18" width="22" height="32" rx="3" fill="#e10600" stroke="#fff" stroke-width="2" transform="rotate(12 161 34)"/></svg>
+  <h1>Análise do VAR por situação</h1>
+  <p>Lances revisados pela Comissão de Arbitragem da CBF, separados em gol, pênalti, cartão vermelho e erro de identificação.</p>
+  <button id="entrar" type="button">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+   Entrar com Google
+  </button>
+  <p id="msg-login" role="status"></p>
+ </div>
+</section>
+
+<!-- Sem acesso ainda -->
+<style>
+#tela-pedido{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px max(5vw,16px)}
+#tela-pedido .cartao-login{gap:14px}
+#pedido-email{font-weight:600;color:#fff;overflow-wrap:anywhere}
+</style>
+<section id="tela-pedido" class="campo" hidden>
+ <div class="cartao-login">
+  <h1 id="pedido-titulo">Acesso ainda não liberado</h1>
+  <p>Você entrou como <span id="pedido-email"></span>.</p>
+  <p id="pedido-texto">Peça acesso ao administrador. Assim que ele liberar, é só abrir a página de novo.</p>
+  <button id="pedir" class="btn" type="button" style="background:#fff;color:var(--pitch);justify-self:center">Pedir acesso</button>
+  <button id="sair2" class="btn" type="button" style="color:#fff;border-color:rgba(255,255,255,.5);justify-self:center">Sair</button>
+ </div>
+</section>
+
+<!-- Aplicativo -->
+<style>
+#app header{padding:16px max(5vw,16px) clamp(24px,4vw,44px)}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between;margin-bottom:18px}
+.abas{display:flex;gap:6px;flex-wrap:wrap}
+.abas button{all:unset;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:999px;font-weight:600;color:#fff;border:1.5px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;gap:6px}
+.abas button[aria-selected=true]{background:#fff;color:var(--pitch);border-color:#fff}
+.abas .bolinha{background:var(--yel);color:#10201a;border-radius:999px;font-size:12px;padding:0 7px;line-height:18px}
+.quem{display:flex;align-items:center;gap:10px;font-size:14px;color:#d6eadc}
+.quem span{overflow-wrap:anywhere}
+.quem button{all:unset;cursor:pointer;min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:600}
+#app header h1{font-size:clamp(34px,6vw,52px)}
+#app header p{margin:10px 0 0;color:#d6eadc;max-width:62ch}
+#botoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(min-width:820px){#botoes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#botoes button{all:unset;cursor:pointer;display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:16px;min-height:170px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);color:#fff;transition:background .15s}
+#botoes button:hover{background:rgba(255,255,255,.14)}
+#botoes button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+#botoes button[aria-pressed=true]{background:#fff;color:var(--pitch);border-color:var(--yel);box-shadow:0 0 0 3px var(--yel)}
+#botoes svg{width:100%;max-width:120px;height:64px}
+#botoes b{font:700 clamp(21px,3.4vw,26px)/1.05 "Barlow Condensed",sans-serif}
+#botoes span{font-size:14px;opacity:.85}
+</style>
+<div id="app" hidden>
+<header class="campo">
+ <div class="wrap">
+  <div class="barra">
+   <div class="abas" role="tablist">
+    <button id="aba-videos" role="tab" aria-selected="true">Vídeos</button>
+    <button id="aba-acesso" role="tab" aria-selected="false" hidden>Liberar acesso <span id="n-pendentes" class="bolinha" hidden></span></button>
+   </div>
+   <div class="quem"><span id="quem-email"></span><button id="sair" type="button">Sair</button></div>
+  </div>
+  <div id="cab-videos">
+   <h1>Análise do VAR por situação</h1>
+   <p>Os vídeos que a Comissão de Arbitragem da CBF publicou, separados nas quatro situações protocolares. Toque numa situação para ver os lances.</p>
+   <div id="botoes" role="group" aria-label="Situações protocolares">
+    <button id="b-gol" data-k="gol" aria-pressed="false">
+     <svg viewBox="0 0 120 64" aria-hidden="true"><path d="M14 58V12h92v46" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M26 12v46M38 12v46M50 12v46M62 12v46M74 12v46M86 12v46M98 12v46M14 24h92M14 36h92M14 48h92" stroke="currentColor" stroke-width="1.2" opacity=".45"/><path d="M4 58h112" stroke="currentColor" stroke-width="3"/><circle cx="84" cy="44" r="10" fill="#fff" stroke="#10201a" stroke-width="2"/><path d="M84 38l5 4-2 6h-6l-2-6z" fill="#10201a"/></svg>
+     <b>Gol / não gol</b><span id="n-gol">…</span>
+    </button>
+    <button id="b-penalti" data-k="pen" aria-pressed="false">
+     <svg viewBox="0 0 120 64" aria-hidden="true"><path d="M6 6h108M22 6v40h76V6M44 6v14h32V6" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M46 46a16 12 0 0 0 28 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="32" r="4.5" fill="currentColor"/></svg>
+     <b>Pênalti / não pênalti</b><span id="n-pen">…</span>
+    </button>
+    <button id="b-vermelho" data-k="ver" aria-pressed="false">
+     <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="40" y="2" width="34" height="50" rx="4" fill="#e10600" stroke="#fff" stroke-width="2.5" transform="rotate(12 57 27)"/><path d="M30 62c2-12 8-20 16-22l10 2c3 1 3 5 0 6l-8 1" fill="#f1c9a5" stroke="#10201a" stroke-width="2" stroke-linejoin="round"/></svg>
+     <b>Cartão vermelho</b><span id="n-ver">…</span>
+    </button>
+    <button id="b-identidade" data-k="id" aria-pressed="false">
+     <svg viewBox="0 0 120 64" aria-hidden="true"><path d="M42 6l-16 10 8 12 6-4v36h40V24l6 4 8-12-16-10c-3 6-8 9-14 9s-11-3-14-9z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><text x="60" y="49" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="24" fill="currentColor">?</text></svg>
+     <b>Erro de identificação</b><span id="n-id">…</span>
+    </button>
+   </div>
+  </div>
+  <div id="cab-acesso" hidden>
+   <h1>Liberar acesso</h1>
+   <p>Quem entra com Google e ainda não tem acesso aparece aqui como pedido. Você também pode liberar um Gmail antes da pessoa entrar.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding:24px max(5vw,16px) 56px}
+#topo h2{font-size:clamp(28px,4.5vw,40px)}
+#conta{color:var(--mute);margin:4px 0 0}
+#filtros{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+#busca{flex:1 1 240px}
+#aviso{font-size:14px;color:var(--mute);margin:0 0 16px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.l1{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px;color:var(--mute)}
+.l1 strong{color:var(--ink);font-weight:600}
+.jogo{font:700 20px/1.15 "Barlow Condensed",sans-serif;margin:0}
+.sit{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--soft-ink)}
+.dec{margin:0}
+details{font-size:15px;color:var(--mute)}
+summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:700;width:1em;color:var(--pitch)}
+details[open] summary::before{content:"−"}
+.ver{justify-self:start;margin-top:4px}
+.ver svg{width:14px;height:14px}
+#mais{display:block;margin:18px auto 0}
+.vazio{color:var(--mute);font-size:17px;padding:28px 0;margin:0}
+</style>
+<main id="painel-videos">
+ <div class="wrap">
+  <div id="topo"><h2 id="titulo">Escolha uma situação</h2><p id="conta">Carregando vídeos…</p></div>
+  <div id="filtros" hidden>
+   <input id="busca" type="search" placeholder="Buscar time, competição ou decisão" aria-label="Buscar">
+   <select id="ano" aria-label="Ano"><option value="">Todos os anos</option></select>
+  </div>
+  <p id="aviso" hidden>Os vídeos abrem na página da CBF: o Vimeo só exibe esses lances dentro do site da CBF. Lances com duas situações aparecem nas duas listas.</p>
+  <ul id="lista" class="lista"></ul>
+  <p id="vazio" class="vazio" hidden>Nenhum vídeo com esses filtros.</p>
+  <button id="mais" class="btn btn-linha" hidden>Mostrar mais</button>
+ </div>
+</main>
+
+<style>
+#painel-acesso h2{font-size:clamp(24px,3.6vw,32px);margin:28px 0 12px}
+#form-liberar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#novo-email{flex:1 1 260px}
+#msg-acesso{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:1em}
+.pessoa{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pessoa .dados{display:grid;gap:2px}
+.pessoa .email{font-weight:600;overflow-wrap:anywhere}
+.pessoa .quando{font-size:14px;color:var(--mute)}
+.pessoa .acoes{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<main id="painel-acesso" hidden>
+ <div class="wrap">
+  <h2 style="margin-top:0">Liberar um Gmail</h2>
+  <form id="form-liberar">
+   <input id="novo-email" type="email" inputmode="email" autocomplete="off" placeholder="nome@gmail.com" aria-label="Gmail para liberar" required>
+   <button class="btn btn-verde" type="submit">Liberar acesso</button>
+  </form>
+  <p id="msg-acesso" role="status"></p>
+  <h2>Pedidos de acesso</h2>
+  <ul id="lista-pendentes" class="lista"></ul>
+  <p id="vazio-pendentes" class="vazio" hidden>Nenhum pedido esperando.</p>
+  <h2>Com acesso</h2>
+  <ul id="lista-liberados" class="lista"></ul>
+  <p id="vazio-liberados" class="vazio" hidden>Ninguém além de você.</p>
+  <h2>Recusados</h2>
+  <ul id="lista-bloqueados" class="lista"></ul>
+  <p id="vazio-bloqueados" class="vazio" hidden>Nenhum.</p>
+ </div>
+</main>
+</div>
+
+<p id="carregando" style="text-align:center;padding:40px 16px;color:var(--mute)">Carregando…</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
