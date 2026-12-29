@@ -1,7 +1,7 @@
 {
 const C = window.VAR_CONFIG;
 const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, {
-  auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+  auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
 });
 
 const NOMES = { gol: "Gol / não gol", pen: "Pênalti / não pênalti", ver: "Cartão vermelho", id: "Erro de identificação" };
@@ -24,6 +24,14 @@ function tela(qual) {
 }
 
 /* ---------- Login ---------- */
+{
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  const erro = q.get("error_description") || h.get("error_description") || q.get("error") || h.get("error");
+  if (erro) {
+    $("msg-login").textContent = "O login não terminou: " + erro.replace(/\+/g, " ") + ". Toque em Entrar com Google de novo.";
+    history.replaceState(null, "", location.pathname);
+  }
+}
 $("entrar").addEventListener("click", async () => {
   $("msg-login").textContent = "Abrindo o Google…";
   const { error } = await sb.auth.signInWithOAuth({
