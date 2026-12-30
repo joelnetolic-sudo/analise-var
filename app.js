@@ -70,7 +70,6 @@ async function iniciar() {
     status = data?.status || null;
   }
   if (status !== "liberado") { mostrarPedido(status); return; }
-  $("quem-email").textContent = meuEmail;
   $("aba-acesso").hidden = !souAdmin;
   tela("app");
   if (!videosCarregados) carregarVideos();
