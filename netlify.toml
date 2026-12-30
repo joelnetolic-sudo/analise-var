@@ -1,0 +1,4 @@
+# Site estático: o Netlify publica a pasta raiz como está, sem build.
+[build]
+  publish = "."
+  command = ""
