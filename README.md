@@ -21,7 +21,7 @@ Para entrar, a pessoa faz login com Google. Só vê os vídeos quem o administra
 1. No [Google Cloud Console](https://console.cloud.google.com/apis/credentials), crie um **ID do cliente OAuth** do tipo **Aplicativo da Web**.
    - Em **URIs de redirecionamento autorizados**, coloque: `https://gmxskserruwbspwbaegt.supabase.co/auth/v1/callback`
 2. No Supabase, abra **Authentication › Sign In / Providers › Google**, ative e cole o **ID do cliente** e a **chave secreta**.
-3. No Supabase, abra **Authentication › URL Configuration** e adicione em **Redirect URLs**: `https://joelnetolic-sudo.github.io/analise-var/`
+3. No Supabase, abra **Authentication › URL Configuration** e adicione em **Redirect URLs**: o endereço do site
 
 ## Publicar
 

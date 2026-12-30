@@ -58,7 +58,10 @@ async function iniciar() {
     tela("pedido");
     return;
   }
-  souAdmin = meuEmail === C.adminEmail.toLowerCase();
+  // quem é administrador é decidido pelo banco, sem e-mail nenhum no código do site
+  const adm = await sb.rpc("var_is_admin");
+  if (minha !== rodada) return;
+  souAdmin = adm.data === true;
   let status = souAdmin ? "liberado" : null;
   if (!souAdmin) {
     const { data, error } = await sb.from("var_acesso").select("status").eq("email", meuEmail).maybeSingle();

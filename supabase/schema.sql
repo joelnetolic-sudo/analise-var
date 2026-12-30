@@ -33,7 +33,7 @@ $$;
 
 create or replace function public.var_is_admin() returns boolean
 language sql stable set search_path = '' as $$
-  select public.var_email() = 'joelneto.lic@gmail.com'
+  select public.var_email() = 'EMAIL_DO_ADMINISTRADOR'  -- troque pelo Gmail do administrador
 $$;
 
 create or replace function public.var_tem_acesso() returns boolean
